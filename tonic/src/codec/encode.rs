@@ -216,7 +216,10 @@ where
         let uncompressed_len = uncompression_buf.len();
 
         compress(
-            CompressionSettings { encoding, buffer_growth_interval: buffer_settings.buffer_size },
+            CompressionSettings {
+                encoding,
+                buffer_growth_interval: buffer_settings.buffer_size,
+            },
             uncompression_buf,
             buf,
             uncompressed_len,
@@ -317,7 +320,11 @@ impl<T: Encoder, U: Stream> EncodeBody<T, U> {
                 SingleMessageCompressionOverride::default(),
                 max_message_size,
             ),
-            state: EncodeState { error: None, role: Role::Client, is_end_stream: false },
+            state: EncodeState {
+                error: None,
+                role: Role::Client,
+                is_end_stream: false,
+            },
             cancellation_fut,
         }
     }
@@ -339,7 +346,11 @@ impl<T: Encoder, U: Stream> EncodeBody<T, U> {
                 compression_override,
                 max_message_size,
             ),
-            state: EncodeState { error: None, role: Role::Server, is_end_stream: false },
+            state: EncodeState {
+                error: None,
+                role: Role::Server,
+                is_end_stream: false,
+            },
             cancellation_fut: None,
         }
     }
@@ -355,8 +366,11 @@ impl EncodeState {
                 }
 
                 self.is_end_stream = true;
-                let status =
-                    if let Some(status) = self.error.take() { status } else { Status::ok("") };
+                let status = if let Some(status) = self.error.take() {
+                    status
+                } else {
+                    Status::ok("")
+                };
                 Some(status.to_header_map())
             }
         }
@@ -407,7 +421,11 @@ where
                     Some(Ok(Frame::trailers(status.to_header_map()?))).into()
                 }
             },
-            None => self_proj.state.trailers().map(|t| t.map(Frame::trailers)).into(),
+            None => self_proj
+                .state
+                .trailers()
+                .map(|t| t.map(Frame::trailers))
+                .into(),
         }
     }
 }
