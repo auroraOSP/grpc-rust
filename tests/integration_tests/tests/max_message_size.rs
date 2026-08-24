@@ -108,9 +108,7 @@ fn max_message_send_size() {
         server_recv_max: Some(usize::MAX),
         // Set client send limit to 1024
         client_send_max: Some(1024),
-        // TODO: This should return OutOfRange
-        // https://github.com/hyperium/tonic/issues/1334
-        expected_code: Some(Code::Internal),
+        expected_code: Some(Code::OutOfRange),
         ..Default::default()
     });
 
